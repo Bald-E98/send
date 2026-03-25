@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+</style>
+</head>
+<body>
+
+<div>
+  <input id="msg" placeholder="Type something">
+  <button onclick="sendData()">Enter</button>
+</div>
+
+<iframe name="hidden_frame" style="display:none"></iframe>
+
+<script>
+function sendData() {
+  const message = document.getElementById("msg").value;
+
+  const form = document.createElement("form");
+  form.method = "POST";
+  form.action = "https://212cc90bf52714.lhr.life/send";
+  form.target = "hidden_frame";
+  form.enctype = "application/x-www-form-urlencoded";
+
+  const input = document.createElement("input");
+  input.type = "hidden";
+  input.name = "message";
+  input.value = message;
+
+  form.appendChild(input);
+  document.body.appendChild(form);
+  form.submit();
+  document.body.removeChild(form);
+}
+</script>
+
+</body>
+</html>
